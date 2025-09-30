@@ -1,0 +1,36 @@
+.spinnerContainer {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem;
+}
+
+.spinner {
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  background: conic-gradient(#0000 10%, var(--color-brand--1));
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 9px), #000 0);
+  mask: radial-gradient(farthest-side, #0000 calc(100% - 9px), #000 0);
+  animation: rotate 1s infinite linear;
+  position: relative;
+}
+
+.spinner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(#0000 10%, var(--color-brand--2));
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 9px), #000 0);
+  mask: radial-gradient(farthest-side, #0000 calc(100% - 9px), #000 0);
+  animation: rotate 1.5s infinite linear reverse;
+  opacity: 0.5;
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(1turn);
+  }
+}

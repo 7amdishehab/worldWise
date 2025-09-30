@@ -1,0 +1,96 @@
+.user {
+  position: absolute;
+  top: 2rem;
+  right: 8rem;
+  background-color: var(--bg-secondary);
+  padding: 1.2rem 1.8rem;
+  border-radius: 15px;
+  z-index: 999;
+  box-shadow: var(--shadow-lg);
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  border: 2px solid var(--border-color);
+  transition: all var(--transition-base);
+  color: var(--text-primary);
+}
+
+.user:hover {
+  box-shadow: var(--shadow-xl);
+  border-color: var(--color-brand--1);
+}
+
+.user img {
+  border-radius: 50%;
+  height: 4rem;
+  width: 4rem;
+  object-fit: cover;
+  border: 2px solid var(--color-brand--1);
+}
+
+.user button {
+  background: var(--bg-tertiary);
+  border-radius: var(--radius);
+  border: 2px solid var(--border-color);
+  padding: 0.8rem 1.6rem;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  letter-spacing: 0.05em;
+}
+
+.user button:hover {
+  background: var(--color-brand--1);
+  color: white;
+  border-color: var(--color-brand--1);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .user {
+    top: 1.5rem;
+    right: 7rem;
+    padding: 1rem 1.5rem;
+    gap: 1.2rem;
+  }
+  
+  .user img {
+    height: 3.5rem;
+    width: 3.5rem;
+  }
+  
+  .user button {
+    padding: 0.6rem 1.2rem;
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .user {
+    top: 6rem;
+    right: 0rem;
+    padding: 0.8rem 1.2rem;
+    gap: 1rem;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+  .user:hover {
+    box-shadow: none;
+    border-color: transparent;
+  }
+  
+  .user img {
+    display: none;
+  }
+  
+  .user span {
+    display: none;
+  }
+}

@@ -1,0 +1,28 @@
+.footer {
+  margin-top: auto;
+  padding: 2rem 0 1rem;
+  text-align: center;
+  border-top: 2px solid var(--border-color);
+  transition: all var(--transition-base);
+}
+
+.copyright {
+  font-size: 1.3rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  transition: color var(--transition-fast);
+}
+
+.footer:hover .copyright {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 1.5rem 0 1rem;
+  }
+  
+  .copyright {
+    font-size: 1.2rem;
+  }
+}

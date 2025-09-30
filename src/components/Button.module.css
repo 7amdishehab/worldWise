@@ -1,0 +1,123 @@
+.btn {
+  color: inherit;
+  text-transform: uppercase;
+  padding: 1.2rem 2.4rem;
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-md);
+  letter-spacing: 0.05em;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-md);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primary {
+  font-weight: 700;
+  background: var(--color-brand--gradient);
+  color: #ffffff;
+  border: 2px solid transparent;
+}
+
+.primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #059669 0%, #2563eb 100%);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+}
+
+.back {
+  font-weight: 600;
+  background: var(--bg-tertiary);
+  border: 2px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.back:hover:not(:disabled) {
+  background: var(--bg-secondary);
+  border-color: var(--color-brand--1);
+  color: var(--color-brand--1);
+}
+
+.position {
+  font-weight: 700;
+  position: absolute;
+  z-index: 1000;
+  font-size: 1.5rem;
+  bottom: 4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-brand--gradient);
+  color: #ffffff;
+  box-shadow: var(--shadow-xl);
+  padding: 1.4rem 2.8rem;
+}
+
+.position:hover:not(:disabled) {
+  transform: translateX(-50%) translateY(-3px);
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.4);
+}
+
+.position:active:not(:disabled) {
+  transform: translateX(-50%) translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .btn {
+    padding: 1rem 2rem;
+    font-size: 1.4rem;
+  }
+  
+  .position {
+    bottom: 2rem;
+    font-size: 1.4rem;
+    padding: 1.2rem 2.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn {
+    padding: 0.9rem 1.8rem;
+    font-size: 1.3rem;
+  }
+  
+  .position {
+    bottom: 1.5rem;
+    font-size: 1.3rem;
+    padding: 1rem 2rem;
+  }
+}

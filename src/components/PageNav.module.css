@@ -1,0 +1,168 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  position: relative;
+  z-index: 100;
+  padding: var(--spacing-md) 15rem;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--spacing-lg);
+}
+
+/* Exclude logo link from nav link styles */
+.nav > a {
+  display: inline-block;
+  line-height: 0;
+}
+
+.nav ul a:link,
+.nav ul a:visited {
+  text-decoration: none;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.8rem 1.2rem;
+  border-radius: var(--radius);
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+/* Special styling for homepage with background image */
+:global(.homepage) .nav ul a:link,
+:global(.homepage) .nav ul a:visited {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+:global([data-theme="light"]) :global(.homepage) .nav ul a:link,
+:global([data-theme="light"]) :global(.homepage) .nav ul a:visited {
+  color: rgba(15, 23, 42, 0.9);
+}
+
+.nav ul a:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-hover);
+  transform: translateY(-1px);
+}
+
+:global(.homepage) .nav ul a:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+:global([data-theme="light"]) :global(.homepage) .nav ul a:hover {
+  color: #0f172a;
+  background-color: rgba(15, 23, 42, 0.1);
+}
+
+/* CSS Modules feature */
+.nav ul a:global(.active) {
+  color: var(--color-brand--1);
+  background-color: rgba(16, 185, 129, 0.15);
+}
+
+:global(.homepage) .nav ul a:global(.active) {
+  color: var(--color-brand--1);
+  background-color: rgba(16, 185, 129, 0.2);
+}
+
+:global([data-theme="light"]) :global(.homepage) .nav ul a:global(.active) {
+  color: #047857;
+  background-color: rgba(16, 185, 129, 0.25);
+}
+
+.nav ul a:global(.active)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 2px;
+  background: var(--color-brand--1);
+  border-radius: 2px;
+}
+
+:global([data-theme="light"]) :global(.homepage) .nav ul a:global(.active)::after {
+  background: #047857;
+}
+
+a.ctaLink:link,
+a.ctaLink:visited {
+  background: var(--color-brand--gradient);
+  color: #ffffff;
+  padding: 1rem 2.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  font-weight: 700;
+}
+
+a.ctaLink:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  background: linear-gradient(135deg, #059669 0%, #2563eb 100%);
+}
+
+:global(.homepage) a.ctaLink:hover {
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+}
+
+a.ctaLink:global(.active) {
+  background: linear-gradient(135deg, #059669 0%, #2563eb 100%);
+}
+
+a.ctaLink:global(.active)::after {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .nav {
+    padding: var(--spacing-sm) var(--spacing-2xl);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav {
+    padding: var(--spacing-sm) var(--spacing-xl);
+  }
+  
+  .nav ul {
+    gap: var(--spacing-md);
+  }
+  
+  .nav ul a:link,
+  .nav ul a:visited {
+    font-size: 1.5rem;
+    padding: 0.6rem 1rem;
+  }
+  
+  a.ctaLink:link,
+  a.ctaLink:visited {
+    padding: 0.8rem 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  .nav ul {
+    gap: var(--spacing-sm);
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .nav ul a:link,
+  .nav ul a:visited {
+    font-size: 1.5rem;
+  }
+}

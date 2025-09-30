@@ -1,0 +1,29 @@
+.logoLink {
+  display: inline-block;
+  line-height: 0;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  transition: none;
+}
+
+.logo {
+  height: 5.5rem;
+  display: block;
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (max-width: 768px) {
+  .logo {
+    height: 4.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    height: 4rem;
+  }
+}
+

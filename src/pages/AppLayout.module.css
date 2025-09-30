@@ -1,0 +1,27 @@
+.app {
+  height: 100vh;
+  padding: 0;
+  overscroll-behavior-y: none;
+  display: flex;
+  position: relative;
+  background: var(--bg-primary);
+  transition: background-color var(--transition-base);
+
+}
+
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+}

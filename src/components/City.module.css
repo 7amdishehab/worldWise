@@ -1,0 +1,90 @@
+.city {
+  padding: 3rem 3.5rem;
+  max-height: 70%;
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-xl);
+  overflow-y: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+  animation: fadeIn 0.4s ease-out;
+}
+
+.city:hover {
+  border-color: var(--color-brand--1);
+  box-shadow: var(--shadow-lg);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.city h6 {
+  text-transform: uppercase;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+}
+
+.city h3 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  color: var(--text-primary);
+}
+
+.city h3 span {
+  font-size: 3.5rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.city p {
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.city a:link,
+.city a:visited {
+  font-size: 1.6rem;
+  color: var(--color-brand--1);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.city a:hover {
+  color: var(--color-brand--2);
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .city {
+    padding: 2.5rem 2.5rem;
+    gap: 2rem;
+  }
+  
+  .city h3 {
+    font-size: 2rem;
+  }
+  
+  .city h3 span {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .city {
+    padding: 2rem 2rem;
+  }
+}
