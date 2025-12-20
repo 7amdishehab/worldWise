@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import Button from "./Button";
 import { useNavigate } from "react-router-dom";
 
@@ -12,7 +13,7 @@ function BackButton() {
         navigate(-1);
       }}
     >
-      &larr; Back
+      <ArrowLeft size={16} /> Back
     </Button>
   );
 }

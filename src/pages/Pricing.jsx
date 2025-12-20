@@ -1,23 +1,28 @@
 import { Link } from "react-router-dom";
+import { Check, X, Rocket, Star, Crown, HelpCircle } from "lucide-react";
 import PageNav from "../components/PageNav";
-import ThemeToggle from "../components/ThemeToggle";
 import styles from "./Pricing.module.css";
 
 export default function Pricing() {
   return (
     <main className={styles.pricing}>
-      <ThemeToggle />
       <PageNav />
       
       <section className={styles.hero}>
+        <span className={styles.badge}>
+          <Rocket size={18} /> Pricing Plans
+        </span>
         <h1>Simple, Transparent Pricing</h1>
         <p className={styles.subtitle}>
-          Choose the plan that's right for you. All plans include full access to all features.
+          Choose the plan that's right for you. All plans include full access to core features.
         </p>
       </section>
 
       <section className={styles.pricingCards}>
         <div className={styles.pricingCard}>
+          <div className={styles.cardIcon}>
+            <Star size={44} />
+          </div>
           <div className={styles.cardHeader}>
             <h3>Free</h3>
             <div className={styles.price}>
@@ -25,16 +30,17 @@ export default function Pricing() {
               <span className={styles.amount}>0</span>
               <span className={styles.period}>/forever</span>
             </div>
+            <p className={styles.cardDescription}>Perfect for getting started</p>
           </div>
           <ul className={styles.features}>
-            <li>✓ Track up to 10 cities</li>
-            <li>✓ Interactive world map</li>
-            <li>✓ Add notes and dates</li>
-            <li>✓ Light & dark mode</li>
-            <li>✓ Mobile responsive</li>
-            <li>✗ Unlimited cities</li>
-            <li>✗ Export data</li>
-            <li>✗ Priority support</li>
+            <li><Check className={styles.iconCheck} size={18} /> Track up to 10 cities</li>
+            <li><Check className={styles.iconCheck} size={18} /> Interactive world map</li>
+            <li><Check className={styles.iconCheck} size={18} /> Add notes and dates</li>
+            <li><Check className={styles.iconCheck} size={18} /> Light & dark mode</li>
+            <li><Check className={styles.iconCheck} size={18} /> Mobile responsive</li>
+            <li><X className={styles.iconTimes} size={18} /> Unlimited cities</li>
+            <li><X className={styles.iconTimes} size={18} /> Export data</li>
+            <li><X className={styles.iconTimes} size={18} /> Priority support</li>
           </ul>
           <Link to="/login" className={styles.button}>
             Get Started Free
@@ -43,6 +49,9 @@ export default function Pricing() {
 
         <div className={`${styles.pricingCard} ${styles.featured}`}>
           <div className={styles.badge}>Most Popular</div>
+          <div className={styles.cardIcon}>
+            <Rocket size={44} />
+          </div>
           <div className={styles.cardHeader}>
             <h3>Pro</h3>
             <div className={styles.price}>
@@ -50,16 +59,17 @@ export default function Pricing() {
               <span className={styles.amount}>9</span>
               <span className={styles.period}>/month</span>
             </div>
+            <p className={styles.cardDescription}>Best for frequent travelers</p>
           </div>
           <ul className={styles.features}>
-            <li>✓ Unlimited cities</li>
-            <li>✓ Interactive world map</li>
-            <li>✓ Add notes and dates</li>
-            <li>✓ Light & dark mode</li>
-            <li>✓ Mobile responsive</li>
-            <li>✓ Export to JSON/CSV</li>
-            <li>✓ Photo uploads</li>
-            <li>✓ Priority support</li>
+            <li><Check className={styles.iconCheck} size={18} /> Unlimited cities</li>
+            <li><Check className={styles.iconCheck} size={18} /> Interactive world map</li>
+            <li><Check className={styles.iconCheck} size={18} /> Add notes and dates</li>
+            <li><Check className={styles.iconCheck} size={18} /> Light & dark mode</li>
+            <li><Check className={styles.iconCheck} size={18} /> Mobile responsive</li>
+            <li><Check className={styles.iconCheck} size={18} /> Export to JSON/CSV</li>
+            <li><Check className={styles.iconCheck} size={18} /> Photo uploads</li>
+            <li><Check className={styles.iconCheck} size={18} /> Priority support</li>
           </ul>
           <Link to="/login" className={`${styles.button} ${styles.buttonPrimary}`}>
             Start Pro Trial
@@ -67,6 +77,9 @@ export default function Pricing() {
         </div>
 
         <div className={styles.pricingCard}>
+          <div className={styles.cardIcon}>
+            <Crown size={44} />
+          </div>
           <div className={styles.cardHeader}>
             <h3>Lifetime</h3>
             <div className={styles.price}>
@@ -74,16 +87,17 @@ export default function Pricing() {
               <span className={styles.amount}>99</span>
               <span className={styles.period}>/once</span>
             </div>
+            <p className={styles.cardDescription}>One-time payment, lifetime access</p>
           </div>
           <ul className={styles.features}>
-            <li>✓ Everything in Pro</li>
-            <li>✓ Lifetime access</li>
-            <li>✓ No monthly fees</li>
-            <li>✓ Future updates included</li>
-            <li>✓ Early access to features</li>
-            <li>✓ Dedicated support</li>
-            <li>✓ Custom themes</li>
-            <li>✓ API access</li>
+            <li><Check className={styles.iconCheck} size={18} /> Everything in Pro</li>
+            <li><Check className={styles.iconCheck} size={18} /> Lifetime access</li>
+            <li><Check className={styles.iconCheck} size={18} /> No monthly fees</li>
+            <li><Check className={styles.iconCheck} size={18} /> Future updates included</li>
+            <li><Check className={styles.iconCheck} size={18} /> Early access to features</li>
+            <li><Check className={styles.iconCheck} size={18} /> Dedicated support</li>
+            <li><Check className={styles.iconCheck} size={18} /> Custom themes</li>
+            <li><Check className={styles.iconCheck} size={18} /> API access</li>
           </ul>
           <Link to="/login" className={styles.button}>
             Buy Lifetime Access
@@ -92,7 +106,7 @@ export default function Pricing() {
       </section>
 
       <section className={styles.faq}>
-        <h2>Frequently Asked Questions</h2>
+        <h2><HelpCircle size={36} /> Frequently Asked Questions</h2>
         <div className={styles.faqGrid}>
           <div className={styles.faqItem}>
             <h3>Is there a free trial?</h3>
@@ -126,11 +140,13 @@ export default function Pricing() {
       </section>
 
       <section className={styles.cta}>
-        <h2>Ready to Start Your Journey?</h2>
-        <p>Join thousands of travelers tracking their adventures with WorldWise.</p>
-        <Link to="/login" className={styles.ctaButton}>
-          Start Tracking Now
-        </Link>
+        <div className={styles.ctaContent}>
+          <h2>Ready to Start Your Journey?</h2>
+          <p>Join thousands of travelers tracking their adventures with WorldWise.</p>
+          <Link to="/login" className={styles.ctaButton}>
+            Start Tracking Now <Rocket size={20} />
+          </Link>
+        </div>
       </section>
     </main>
   );

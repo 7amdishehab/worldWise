@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { MapPin, Calendar, FileText, Plus } from "lucide-react";
 import Button from "./Button";
 import styles from "./Form.module.css";
 import BackButton from "./BackButton";
@@ -45,7 +46,7 @@ function Form() {
           const data = await res.json();
           if (!data.countryCode)
             throw new Error(
-              "This doesn't seem to be a city. Click someware else :)"
+              "This doesn't seem to be a city. Click somewhere else :)"
             );
           setCityName(data.city || data.locality || "");
           setEmoji(convertToEmoji(data.countryCode));
@@ -79,7 +80,7 @@ function Form() {
   if (isLoadingGeo) return <Spinner />;
 
   if (!lat && !lng)
-    return <Message message="Start by clicking someware on the map." />;
+    return <Message message="Start by clicking somewhere on the map." />;
 
   if (geoCodingError) return <Message message={geoCodingError} />;
 
@@ -89,38 +90,53 @@ function Form() {
       onSubmit={handleSubmit}
     >
       <div className={styles.row}>
-        <label htmlFor="cityName">City name</label>
-        <input
-          id="cityName"
-          onChange={(e) => setCityName(e.target.value)}
-          value={cityName}
-        />
-        <span className={styles.flag}>{emoji}</span>
+        <label htmlFor="cityName">
+          <MapPin className={styles.labelIcon} size={18} />
+          City name
+        </label>
+        <div className={styles.inputWrapper}>
+          <input
+            id="cityName"
+            onChange={(e) => setCityName(e.target.value)}
+            value={cityName}
+            placeholder="Enter city name"
+          />
+          <span className={styles.flag}>{emoji}</span>
+        </div>
       </div>
 
       <div className={styles.row}>
-        <label htmlFor="date">When did you go to {cityName}?</label>
-        {/* <input
-          id="date"
-          onChange={(e) => setDate(e.target.value)}
-          value={date}
-        /> */}
+        <label htmlFor="date">
+          <Calendar className={styles.labelIcon} size={18} />
+          When did you go to {cityName}?
+        </label>
         <DatePicker
+          id="date"
           onChange={(date) => setDate(date)}
           selected={date}
           dateFormat={"dd/MM/yyyy"}
+          className={styles.datePicker}
         />
       </div>
+      
       <div className={styles.row}>
-        <label htmlFor="notes">Notes about your trip to {cityName}</label>
+        <label htmlFor="notes">
+          <FileText className={styles.labelIcon} size={18} />
+          Notes about your trip to {cityName}
+        </label>
         <textarea
           id="notes"
           onChange={(e) => setNotes(e.target.value)}
           value={notes}
+          placeholder="Share your experiences..."
+          rows={5}
         />
       </div>
+      
       <div className={styles.buttons}>
-        <Button type="primary">Add</Button>
+        <Button type="primary">
+          <Plus size={18} /> Add
+        </Button>
         <BackButton />
       </div>
     </form>

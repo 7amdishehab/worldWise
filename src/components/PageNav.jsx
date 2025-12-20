@@ -1,7 +1,6 @@
 import { NavLink } from "react-router-dom";
 import styles from "./PageNav.module.css";
 import Logo from "./Logo";
-import ThemeToggle from "./ThemeToggle";
 
 function PageNav() {
   return (
@@ -20,7 +19,6 @@ function PageNav() {
           </NavLink>
         </li>
       </ul>
-      <ThemeToggle />
     </nav>
   );
 }

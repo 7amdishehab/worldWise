@@ -1,19 +1,19 @@
 import { Link } from "react-router-dom";
-import { FaGlobeAmericas, FaMapMarkedAlt, FaMapPin, FaMobileAlt, FaArrowRight } from "react-icons/fa";
+import { Globe, Map, MapPin, Smartphone, ArrowRight } from "lucide-react";
 import PageNav from "../components/PageNav";
-import ThemeToggle from "../components/ThemeToggle";
+import Testimonials from "../components/Testimonials";
+import LiveStats from "../components/LiveStats";
 import styles from "./Homepage.module.css";
 
 export default function Homepage() {
   return (
     <main className={`${styles.homepage} homepage`}>
-      <ThemeToggle />
       <PageNav />
       
       <section className={styles.hero}>
         <div className={styles.heroContent}>
           <span className={styles.badge}>
-            <FaGlobeAmericas /> Track Your Adventures
+            <Globe size={20} /> Track Your Adventures
           </span>
           <h1>
             You travel the world.
@@ -28,7 +28,7 @@ export default function Homepage() {
           <div className={styles.ctaGroup}>
             <Link to={"/login"} className={styles.ctaPrimary}>
               <span>Start Tracking Now</span>
-              <FaArrowRight className={styles.arrow} />
+              <ArrowRight className={styles.arrow} size={20} />
             </Link>
             <Link to={"/product"} className={styles.ctaSecondary}>
               Learn More
@@ -54,27 +54,30 @@ export default function Homepage() {
         <div className={styles.features}>
           <div className={styles.feature}>
             <div className={styles.featureIcon}>
-              <FaMapMarkedAlt />
+              <Map size={40} />
             </div>
             <h3>Interactive Maps</h3>
             <p>Explore your journey on beautiful world maps</p>
           </div>
           <div className={styles.feature}>
             <div className={styles.featureIcon}>
-              <FaMapPin />
+              <MapPin size={40} />
             </div>
             <h3>Pin Locations</h3>
             <p>Mark every city you visit with notes</p>
           </div>
           <div className={styles.feature}>
             <div className={styles.featureIcon}>
-              <FaMobileAlt />
+              <Smartphone size={40} />
             </div>
             <h3>Mobile Ready</h3>
             <p>Access your travels anywhere, anytime</p>
           </div>
         </div>
       </section>
+      
+      <LiveStats />
+      <Testimonials />
     </main>
   );
 }

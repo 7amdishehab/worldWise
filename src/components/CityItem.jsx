@@ -1,6 +1,7 @@
 /* eslint-disable react/prop-types */
 import styles from "./CityItem.module.css";
 import { Link } from "react-router-dom";
+import { MapPin, X } from "lucide-react";
 import useCities from "../hooks/useCities";
 
 const formatDate = (date) =>
@@ -28,10 +29,15 @@ function CityItem({ city }) {
         to={`${id}?lat=${position.lat}&lng=${position.lng}`}
       >
         <span className={styles.emoji}>{emoji}</span>
-        <h3 className={styles.name}>{cityName}</h3>
-        <time className={styles.date}>{formatDate(date)}</time>
-        <button className={styles.deleteBtn} onClick={handleDelete}>
-          &times;
+        <div className={styles.content}>
+          <h3 className={styles.name}>
+            <MapPin className={styles.icon} size={16} />
+            {cityName}
+          </h3>
+          <time className={styles.date}>{formatDate(date)}</time>
+        </div>
+        <button className={styles.deleteBtn} onClick={handleDelete} aria-label="Delete city">
+          <X size={16} />
         </button>
       </Link>
     </li>
